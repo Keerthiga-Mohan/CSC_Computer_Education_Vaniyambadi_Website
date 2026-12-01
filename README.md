@@ -43,19 +43,6 @@ This project provides an online platform to display institute information, cours
 
 ## Project Structure
 
-More project structure details will be added after final verification.
-
-## Project Status
-
-Development completed. Final testing and GitHub portfolio preparation are in progress.
-
-## Author
-
-**Keerthiga M.**
-
-GitHub: https://github.com/Keerthiga-Mohan
-
-
 CSC_Computer_Education_Vaniyambadi_Website/
 │
 ├── backend/
@@ -106,13 +93,19 @@ CSC_Computer_Education_Vaniyambadi_Website/
 │       │   └── js/social-links.js
 │       │
 │       └── manage.py
-│
-├── frontend/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 
+## Project Status
 
+Development completed. Final testing and GitHub portfolio preparation are in progress.
+
+## Author
+
+**Keerthiga M.**
+
+GitHub: https://github.com/Keerthiga-Mohan
 
 ## Installation and Setup
 
@@ -171,13 +164,19 @@ http://127.0.0.1:8000/
 
 ## Database Configuration
 
-This project uses MySQL as its database.
+This project uses MySQL as its database. Sensitive configuration values are managed securely using environment variables through `python-dotenv`.
 
-Database credentials are managed securely using environment variables through a `.env` file.
+### Environment Variables Setup
 
-Configure the following environment variables in `backend/config/.env`:
+Create a `.env` file inside the `backend/config/` directory.
+
+Add the following configuration:
 
 ```env
+SECRET_KEY=your_django_secret_key
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+
 DB_NAME=your_database_name
 DB_USER=your_mysql_username
 DB_PASSWORD=your_mysql_password
@@ -185,7 +184,20 @@ DB_HOST=localhost
 DB_PORT=3306
 ```
 
-The Django database configuration reads these values from environment variables.
+### MySQL Database Setup
 
-**Note:** Replace the placeholder values with your actual MySQL database credentials. Never upload the `.env` file or expose database passwords in the GitHub repository.
+1. Make sure MySQL Server is installed and running.
+2. Create a database in MySQL:
 
+```sql
+CREATE DATABASE your_database_name;
+```
+
+3. Replace the placeholder values in the `.env` file with your actual configuration.
+4. Run Django migrations:
+
+```bash
+python manage.py migrate
+```
+
+**Security Note:** Never upload your `.env` file or expose your Django secret key and database credentials on GitHub.
