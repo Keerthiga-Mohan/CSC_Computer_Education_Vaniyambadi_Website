@@ -58,24 +58,26 @@ The public website allows visitors to explore courses, view gallery images, lear
 
 ## Project Structure
 
+
+## Project Structure
+
 ```text
 CSC_Computer_Education_Vaniyambadi_Website/
 │
 ├── backend/
-│   ├── config/
-│   │   ├── static/
-│   │   ├── templates/
-│   │   └── manage.py
-│   │
-│   ├── website/
-│   │   └── templates/
-│   │
-│   └── adminpanel/
+│   └── config/
+│       ├── adminpanel/
+│       ├── config/
+│       ├── website/
+│       ├── static/
+│       ├── media/
+│       └── manage.py
 │
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
+
 
 ## Installation and Setup
 
