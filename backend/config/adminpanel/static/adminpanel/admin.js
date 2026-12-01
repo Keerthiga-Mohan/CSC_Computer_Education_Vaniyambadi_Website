@@ -466,6 +466,72 @@ async function saveSocialLinks() {
 
 });
 
+async function loadSocialLinks() {
+
+    try {
+
+        const response =
+            await fetch(SOCIAL_LINKS_API_URL, {
+                method: "GET",
+                headers: {
+                    "X-CSRFToken": getCSRFToken()
+                }
+            });
+
+        if (!response.ok) {
+            throw new Error("Failed to load social links");
+        }
+
+        const data =
+            await response.json();
+
+        if (!data) {
+            return;
+        }
+
+        const setValue = (id, value) => {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+                element.value = value ?? "";
+            }
+        };
+
+        const setChecked = (id, value) => {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+                element.checked = Boolean(value);
+            }
+        };
+
+        setValue("socialLinksId", data.id);
+        setValue("facebookUrl", data.facebook_url);
+        setValue("instagramUrl", data.instagram_url);
+        setValue("youtubeUrl", data.youtube_url);
+        setValue("linkedinUrl", data.linkedin_url);
+        setValue("whatsappUrl", data.whatsapp_url);
+        setValue("twitterUrl", data.twitter_url);
+
+        setChecked(
+            "socialLinksIsActive",
+            data.is_active ?? true
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Error loading social links:",
+            error
+        );
+
+    }
+}
+
 
 // =====================================================
 // ===================== COURSES =======================
@@ -1893,8 +1959,11 @@ async function deleteGallery(id) {
 // -----------------------------------------------------
 // LOAD INSTITUTE DETAILS
 // -----------------------------------------------------
+
 async function loadInstituteDetails() {
+
     try {
+
         const response = await fetch(INSTITUTE_API_URL);
 
         if (response.status === 404) {
@@ -1906,15 +1975,28 @@ async function loadInstituteDetails() {
             throw new Error("Failed to load institute details");
         }
 
-        const institute = await response.json();
+        const result = await response.json();
 
-        console.log("Institute Details API:", institute);
+        console.log("Institute Details API:", result);
+
+        // Handle array response
+        const institute = Array.isArray(result)
+            ? result[0]
+            : result;
+
+        if (!institute) {
+            console.log("No institute details available.");
+            return;
+        }
 
         const setValue = (id, value) => {
+
             const element = document.getElementById(id);
+
             if (element) {
                 element.value = value ?? "";
             }
+
         };
 
         setValue("instituteDetailsId", institute.id);
@@ -1936,66 +2018,12 @@ async function loadInstituteDetails() {
         }
 
     } catch (error) {
+
         console.error("Load institute details error:", error);
-    }
-}
-
-async function loadSocialLinks() {
-
-    try {
-
-        const response = await fetch(SOCIAL_LINKS_API_URL, {
-            method: "GET",
-            headers: {
-                "X-CSRFToken": getCSRFToken()
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error("Failed to load social links");
-        }
-
-        const data = await response.json();
-
-        if (!data) {
-            return;
-        }
-
-        const setValue = (id, value) => {
-            const element = document.getElementById(id);
-
-            if (element) {
-                element.value = value ?? "";
-            }
-        };
-
-        const setChecked = (id, value) => {
-            const element = document.getElementById(id);
-
-            if (element) {
-                element.checked = Boolean(value);
-            }
-        };
-
-        setValue("socialLinksId", data.id);
-        setValue("facebookUrl", data.facebook_url);
-        setValue("instagramUrl", data.instagram_url);
-        setValue("youtubeUrl", data.youtube_url);
-        setValue("linkedinUrl", data.linkedin_url);
-        setValue("whatsappUrl", data.whatsapp_url);
-        setValue("twitterUrl", data.twitter_url);
-
-        setChecked(
-            "socialLinksIsActive",
-            data.is_active ?? true
-        );
-
-    } catch (error) {
-
-        console.error("Error loading social links:", error);
 
     }
 }
+
 
 // =====================================================
 // ENQUIRY FILTER + EXCEL EXPORT
