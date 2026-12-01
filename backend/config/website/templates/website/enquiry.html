@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Enquiry | CSC Computer Education Vaniyambadi</title>
+
+    {% load static %}
+    <link rel="icon"
+      type="image/x-icon"
+      href="{% static 'images/favicon.ico' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+
+    <style>
+
+        /* =========================================
+           ENQUIRY PAGE
+        ========================================= */
+
+        .enquiry-wrapper {
+            max-width: 1100px;
+            margin: 55px auto 70px;
+            padding: 0 20px;
+        }
+
+
+        /* =========================================
+           CONTACT INFORMATION
+        ========================================= */
+
+        .enquiry-contact-info {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+
+        .enquiry-contact-card {
+            background: #ffffff;
+
+            border: 1px solid #dce7ec;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            display: flex;
+            align-items: flex-start;
+
+            gap: 14px;
+
+            box-shadow:
+                0 5px 18px rgba(25, 75, 95, 0.06);
+        }
+
+
+        .enquiry-contact-icon {
+            width: 42px;
+            height: 42px;
+
+            min-width: 42px;
+
+            border-radius: 50%;
+
+            background: #f1f6f8;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+        }
+
+
+        .enquiry-contact-card span {
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: #66808c;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+        }
+
+
+        .enquiry-contact-card p {
+            margin: 0;
+
+            color: #294b5d;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           FORM CARD
+        ========================================= */
+
+        .enquiry-form-card {
+            max-width: 760px;
+
+            margin: 0 auto;
+
+            background: #ffffff;
+
+            border: 1px solid #dce7ec;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 8px 28px rgba(25, 75, 95, 0.08);
+        }
+
+
+        /* =========================================
+           HEADING
+        ========================================= */
+
+        .enquiry-heading {
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+
+        .enquiry-heading span {
+            display: inline-block;
+
+            margin-bottom: 8px;
+
+            color: #b07b00;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        .enquiry-heading h2 {
+            margin: 0 0 10px;
+
+            color: #123f60;
+
+            font-size: 30px;
+        }
+
+
+        .enquiry-heading p {
+            margin: 0;
+
+            color: #607985;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .enquiry-form {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group label {
+            margin-bottom: 7px;
+
+            color: #174c70;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 13px 14px;
+
+            border: 1px solid #cfdfe6;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #294b5d;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .form-group input::placeholder {
+            color: #91a2aa;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: #27939c;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(39, 147, 156, 0.10);
+        }
+
+
+        /* =========================================
+           SUBMIT BUTTON
+        ========================================= */
+
+        .enquiry-submit {
+
+            width: 100%;
+
+            border: none;
+
+            margin-top: 5px;
+
+            padding: 14px 18px;
+
+            border-radius: 8px;
+
+            background: #27939c;
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.3px;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .enquiry-submit:hover {
+
+            background: #207f88;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           SUCCESS MESSAGE
+        ========================================= */
+
+        .enquiry-success {
+
+            display: none;
+
+            margin-bottom: 20px;
+
+            padding: 13px 15px;
+
+            border-radius: 8px;
+
+            background: #edf8f3;
+
+            border: 1px solid #c8e8d8;
+
+            color: #26704c;
+
+            font-size: 13px;
+
+            text-align: center;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .enquiry-wrapper {
+
+                margin: 35px auto 50px;
+
+                padding: 0 15px;
+            }
+
+
+            .enquiry-contact-info {
+
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+
+                margin-bottom: 20px;
+            }
+
+
+            .enquiry-form-card {
+
+                padding: 25px 18px;
+
+                border-radius: 14px;
+            }
+
+
+            .enquiry-heading h2 {
+
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+ <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="/" class="logo-area">
+
+                <img
+                    src="{% static 'images/csclogo.jpeg' %}"
+                    alt="CSC Computer Education Logo"
+                >
+
+                <div class="brand-text">
+
+                    <h1 id="instituteName">
+                       CSC Computer Education Vaniyambadi
+                    </h1>
+
+                    <p id="instituteTagline">
+                         Professional Computer Education & Skill Development
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="main-nav">
+
+    <div class="nav-container">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/about/">
+            About
+        </a>
+
+        <a href="/courses/">
+            Courses
+        </a>
+
+        <a href="/gallery/">
+            Gallery
+        </a>
+
+        <a href="/contact/">
+            Contact
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<div class="enquiry-wrapper">
+
+
+    <!-- =================================================
+         ADDRESS / PHONE / EMAIL
+    ================================================== -->
+
+    <section class="enquiry-contact-info">
+
+
+        <!-- ADDRESS -->
+
+        <div class="enquiry-contact-card">
+
+            <div class="enquiry-contact-icon">
+                📍
+            </div>
+
+            <div>
+
+                <span>
+                    ADDRESS
+                </span>
+
+                <p>
+                    4/H,10-C, Kooja Compound,
+                    Khaderpet, Vaniyambadi.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PHONE -->
+
+        <div class="enquiry-contact-card">
+
+            <div class="enquiry-contact-icon">
+                ☎
+            </div>
+
+            <div>
+
+                <span>
+                    PHONE
+                </span>
+
+                <p>
+                    9626142229
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EMAIL -->
+
+        <div class="enquiry-contact-card">
+
+            <div class="enquiry-contact-icon">
+                ✉
+            </div>
+
+            <div>
+
+                <span>
+                    EMAIL
+                </span>
+
+                <p>
+                    cscvirutcham@gmail.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         ENQUIRY FORM
+    ================================================== -->
+
+    <section class="enquiry-form-card">
+
+
+        <div class="enquiry-heading">
+
+            <span>
+                COURSE ENQUIRY
+            </span>
+
+            <h2>
+                Enquire Now
+            </h2>
+
+            <p>
+                Fill in your details and our team
+                will get in touch with you.
+            </p>
+
+        </div>
+
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div
+            id="enquirySuccess"
+            class="enquiry-success">
+
+            Thank you! Your enquiry has been submitted.
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form
+            id="enquiryForm"
+            class="enquiry-form">
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="studentName">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="studentEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="studentEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="studentPhone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="studentPhone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <label for="courseSelect">
+                    Course
+                </label>
+
+                <select
+                    id="courseSelect"
+                    name="course"
+                    required>
+
+                    <option value="">
+                        Select Course
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="enquiry-submit">
+
+                SUBMIT ENQUIRY
+
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+</div>
+
+
+</main>
+ <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h3 id="footerInstituteName">
+                    CSC Computer Education Vaniyambadi
+                </h3>
+
+                <p id="footerTagline">
+                    Professional Computer Education & Skill Development
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a
+                    href="/about/">
+                    About
+                </a>
+
+                <a
+                    href="/courses/">
+                    Courses
+                </a>
+
+                <a
+                    href="/gallery/">
+                    Gallery
+                </a>
+
+                <a
+                    href="/contact/">
+                    Contact
+                </a>
+
+                <a
+                    id="instituteWebsite"
+                    href="#"
+                    target="_blank">
+                    Visit Website
+                </a>
+
+                <a
+                    id="googleBusinessUrl"
+                    href="#"
+                    target="_blank">
+                    Google Business
+                </a>
+
+            </div>
+
+<div class="footer-social-links" id="footerSocialLinks">
+
+    <!-- Social Media Links will load dynamically here -->
+
+</div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2026 CSC Computer Education Vaniyambadi.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+  
+
+
+
+<!-- =====================================================
+     COURSE API + FORM
+===================================================== -->
+<script>
+
+/* =====================================================
+   ENQUIRY PAGE
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const enquiryForm =
+        document.getElementById("enquiryForm");
+
+    const courseSelect =
+        document.getElementById("courseSelect");
+
+    const enquirySuccess =
+        document.getElementById("enquirySuccess");
+
+
+    /* =================================================
+       GET CSRF TOKEN FROM COOKIE
+    ================================================= */
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie &&
+            document.cookie !== "") {
+
+            const cookies =
+                document.cookie.split(";");
+
+            for (let cookie of cookies) {
+
+                cookie = cookie.trim();
+
+                if (
+                    cookie.substring(
+                        0,
+                        name.length + 1
+                    ) === name + "="
+                ) {
+
+                    cookieValue =
+                        decodeURIComponent(
+                            cookie.substring(
+                                name.length + 1
+                            )
+                        );
+
+                    break;
+                }
+            }
+        }
+
+        return cookieValue;
+    }
+
+
+    /* =================================================
+       LOAD COURSES
+    ================================================= */
+
+    async function loadCourses() {
+
+        try {
+
+            const response =
+                await fetch("/api/courses/");
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to load courses"
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            const courses =
+                Array.isArray(data)
+                    ? data
+                    : data.results || [];
+
+
+            courseSelect.innerHTML = `
+                <option value="">
+                    Select Course
+                </option>
+            `;
+
+
+            courses.forEach(function (course) {
+
+                const option =
+                    document.createElement("option");
+
+
+                /*
+                 * Course API does not have "code".
+                 * Use course_name if available,
+                 * otherwise title.
+                 */
+
+                const courseValue =
+                    course.course_name ||
+                    course.title;
+
+
+                const courseText =
+                    course.course_name ||
+                    course.title;
+
+
+                option.value =
+                    courseValue;
+
+
+                option.textContent =
+                    courseText;
+
+
+                courseSelect.appendChild(
+                    option
+                );
+
+            });
+
+
+            /* =================================================
+               AUTO SELECT COURSE FROM URL
+            ================================================= */
+
+            const urlParams =
+                new URLSearchParams(
+                    window.location.search
+                );
+
+
+            const selectedCourse =
+                urlParams.get("course");
+
+
+            if (selectedCourse) {
+
+                courseSelect.value =
+                    selectedCourse;
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Course loading error:",
+                error
+            );
+
+            courseSelect.innerHTML = `
+                <option value="">
+                    Unable to load courses
+                </option>
+            `;
+
+        }
+
+    }
+
+
+    /* =================================================
+       FORM SUBMIT
+    ================================================= */
+
+    enquiryForm.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document
+                    .getElementById("studentName")
+                    .value
+                    .trim();
+
+
+            const email =
+                document
+                    .getElementById("studentEmail")
+                    .value
+                    .trim();
+
+
+            const phone =
+                document
+                    .getElementById("studentPhone")
+                    .value
+                    .trim();
+
+
+            const course =
+                document
+                    .getElementById("courseSelect")
+                    .value;
+
+
+            /* =========================================
+               VALIDATION
+            ========================================= */
+
+            if (!name ||
+                !email ||
+                !phone ||
+                !course) {
+
+                alert(
+                    "Please fill all required fields."
+                );
+
+                return;
+
+            }
+
+
+            const submitButton =
+                enquiryForm.querySelector(
+                    ".enquiry-submit"
+                );
+
+
+            submitButton.disabled = true;
+
+            submitButton.textContent =
+                "SUBMITTING...";
+
+
+            try {
+
+                /* =====================================
+                   GET CSRF TOKEN
+                ===================================== */
+
+                const csrfToken =
+                    getCookie("csrftoken");
+
+
+                if (!csrfToken) {
+
+                    console.error(
+                        "CSRF token not found."
+                    );
+
+                    alert(
+                        "CSRF token missing. Please refresh the page and try again."
+                    );
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   POST ENQUIRY
+                ===================================== */
+
+                const response =
+                    await fetch(
+                        "/api/enquiries/",
+                        {
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "X-CSRFToken":
+                                    csrfToken
+
+                            },
+
+                            credentials:
+                                "same-origin",
+
+                            body:
+                                JSON.stringify({
+
+                                    name:
+                                        name,
+
+                                    email:
+                                        email,
+
+                                    phone:
+                                        phone,
+
+                                    course:
+                                        course
+
+                                })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                /* =====================================
+                   ERROR
+                ===================================== */
+
+                if (!response.ok) {
+
+                    console.error(
+                        "Enquiry API Error:",
+                        data
+                    );
+
+                    alert(
+                        "Failed to submit enquiry. Please try again."
+                    );
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   SUCCESS
+                ===================================== */
+
+                console.log(
+                    "Enquiry saved successfully:",
+                    data
+                );
+
+
+                enquirySuccess.style.display =
+                    "block";
+
+
+                enquiryForm.reset();
+
+
+                enquirySuccess.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+
+                setTimeout(function () {
+
+                    enquirySuccess.style.display =
+                        "none";
+
+                }, 4000);
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Enquiry submission failed:",
+                    error
+                );
+
+                alert(
+                    "Something went wrong. Please try again."
+                );
+
+            }
+
+            finally {
+
+                submitButton.disabled =
+                    false;
+
+                submitButton.textContent =
+                    "SUBMIT ENQUIRY";
+
+            }
+
+        }
+    );
+
+
+    /* =================================================
+       INITIAL LOAD
+    ================================================= */
+
+    loadCourses();
+
+});
+
+</script>
+<script src="{% static 'js/social-links.js' %}"></script>
+
+
+</body>
+
+</html>

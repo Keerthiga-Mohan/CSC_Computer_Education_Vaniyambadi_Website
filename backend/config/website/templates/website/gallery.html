@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | CSC Computer Education Vaniyambadi</title>
+
+    {% load static %}
+    <link rel="icon"
+      type="image/x-icon"
+      href="{% static 'images/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="/" class="logo-area">
+
+                <img
+                    src="{% static 'images/csclogo.jpeg' %}"
+                    alt="CSC Computer Education Logo"
+                >
+
+                <div class="brand-text">
+
+                    <h1 id="instituteName">
+                       CSC Computer Education Vaniyambadi
+                    </h1>
+
+                    <p id="instituteTagline">
+                         Professional Computer Education & Skill Development
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="main-nav">
+
+        <div class="nav-container">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/about/">
+                About
+            </a>
+
+            <a href="/courses/">
+                Courses
+            </a>
+
+            <a href="/gallery/" class="active">
+                Gallery
+            </a>
+
+            <a href="/contact/">
+                Contact
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <section class="intro-section">
+
+            <div class="section-heading">
+
+                <span>
+                    OUR GALLERY
+                </span>
+
+                <h2>
+                    Moments at CSC
+                </h2>
+
+            </div>
+
+            <p>
+                Explore moments from CSC Computer Education
+                Vaniyambadi and our learning environment.
+            </p>
+
+        </section>
+
+
+        <!-- GALLERY -->
+
+        <section
+    class="gallery-section"
+    id="galleryContainer">
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="intro-section">
+
+            <div class="section-heading">
+
+                <span>
+                    VISIT CSC
+                </span>
+
+                <h2>
+                    Learn With Us
+                </h2>
+
+            </div>
+
+            <p>
+                Get in touch with CSC Computer Education Vaniyambadi
+                to know more about our courses and learning programs.
+            </p>
+
+            <div class="hero-actions">
+
+                <a
+                    href="/contact/"
+                    class="primary-button">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+ <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h3 id="footerInstituteName">
+                    CSC Computer Education Vaniyambadi
+                </h3>
+
+                <p id="footerTagline">
+                    Professional Computer Education & Skill Development
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a
+                    href="/about/">
+                    About
+                </a>
+
+                <a
+                    href="/courses/">
+                    Courses
+                </a>
+
+                <a
+                    href="/gallery/">
+                    Gallery
+                </a>
+
+                <a
+                    href="/contact/">
+                    Contact
+                </a>
+
+                <a
+                    id="instituteWebsite"
+                    href="#"
+                    target="_blank">
+                    Visit Website
+                </a>
+
+                <a
+                    id="googleBusinessUrl"
+                    href="#"
+                    target="_blank">
+                    Google Business
+                </a>
+
+            </div>
+
+<div class="footer-social-links" id="footerSocialLinks">
+
+    <!-- Social Media Links will load dynamically here -->
+
+</div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2026 CSC Computer Education Vaniyambadi.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- API -->
+
+    <script>
+
+        /* Institute Details */
+
+        fetch("/api/institute-details/")
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                if (data.length > 0) {
+
+                    const institute = data[0];
+
+                    const instituteName =
+                        document.getElementById(
+                            "instituteName"
+                        );
+
+                    if (instituteName) {
+
+                        instituteName.textContent =
+                            institute.institute_name || "";
+
+                    }
+
+
+                    const instituteTagline =
+                        document.getElementById(
+                            "instituteTagline"
+                        );
+
+                    if (instituteTagline) {
+
+                        instituteTagline.textContent =
+                            institute.tagline || "";
+
+                    }
+
+
+                    const footerInstituteName =
+                        document.getElementById(
+                            "footerInstituteName"
+                        );
+
+                    if (footerInstituteName) {
+
+                        footerInstituteName.textContent =
+                            institute.institute_name || "";
+
+                    }
+
+
+                    const footerTagline =
+                        document.getElementById(
+                            "footerTagline"
+                        );
+
+                    if (footerTagline) {
+
+                        footerTagline.textContent =
+                            institute.tagline || "";
+
+                    }
+
+
+                    const websiteLink =
+                        document.getElementById(
+                            "instituteWebsite"
+                        );
+
+                    if (websiteLink) {
+
+                        if (institute.website) {
+
+                            websiteLink.href =
+                                institute.website;
+
+                        } else {
+
+                            websiteLink.style.display =
+                                "none";
+
+                        }
+
+                    }
+
+
+                    const googleBusinessLink =
+                        document.getElementById(
+                            "googleBusinessUrl"
+                        );
+
+                    if (googleBusinessLink) {
+
+                        if (
+                            institute.google_business_url
+                        ) {
+
+                            googleBusinessLink.href =
+                                institute.google_business_url;
+
+                        } else {
+
+                            googleBusinessLink.style.display =
+                                "none";
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+
+        /* Gallery API */
+
+        fetch("/api/gallery/")
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                const galleryContainer =
+                    document.getElementById(
+                        "galleryContainer"
+                    );
+
+                if (!galleryContainer) {
+                    return;
+                }
+
+
+                const gallery =
+                    Array.isArray(data)
+                        ? data
+                        : (data.results || []);
+
+
+                if (gallery.length === 0) {
+
+                    galleryContainer.innerHTML = `
+
+                        <div class="info-card">
+
+                            <div>
+
+                                <span>
+                                    Gallery
+                                </span>
+
+                                <p>
+                                    Gallery images will be updated soon.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    return;
+                }
+
+
+                gallery.forEach(item => {
+
+                    const card =
+                        document.createElement("div");
+
+                    card.className =
+                        "info-card";
+
+
+                    const title =
+                        item.title ||
+                        item.name ||
+                        "CSC Gallery";
+
+
+                    const imageUrl =
+                        item.image ||
+                        item.image_url ||
+                        item.photo ||
+                        "";
+
+
+                    card.innerHTML = `
+
+                        <div>
+
+                            ${
+                                imageUrl
+                                    ? `<img
+                                            src="${imageUrl}"
+                                            alt="${title}"
+                                           class="gallery-image">
+                                       `
+                                    : ""
+                            }
+
+                            <span>
+                                ${title}
+                            </span>
+
+                        </div>
+
+                    `;
+
+
+                    galleryContainer.appendChild(card);
+
+                });
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Failed to load gallery:",
+                    error
+                );
+
+            });
+
+    </script>
+<script src="{% static 'js/social-links.js' %}"></script>
+
+</body>
+
+</html>

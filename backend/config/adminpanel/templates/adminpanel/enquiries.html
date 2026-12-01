@@ -1,0 +1,1217 @@
+
+{% extends "adminpanel/base.html" %}
+
+{% block title %}
+Enquiries
+{% endblock %}
+
+{% block page_heading %}
+Enquiries
+{% endblock %}
+
+{% block page_subtitle %}
+Manage and review student enquiries
+{% endblock %}
+
+{% block content %}
+
+<div class="content-area">
+
+    <!-- ==========================
+         PAGE HEADER
+    =========================== -->
+
+    <div class="enquiry-page-header">
+
+        <div class="section-header">
+            <div>
+
+           
+            <h2>Student Enquiries</h2>
+
+            <p>
+                View, search and manage all student enquiries.
+            </p>
+             </div>
+        </div>
+       
+        <button
+            type="button"
+            class="enquiry-export-btn"
+            onclick="exportEnquiriesToExcel()">
+
+            Export Excel
+
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         FILTER CARD
+    =========================== -->
+
+    <div class="enquiry-filter-card">
+
+        <!-- SEARCH -->
+
+        <div class="filter-item search-filter">
+
+            <label for="enquirySearch">
+                Search
+            </label>
+
+            <input
+                type="text"
+                id="enquirySearch"
+                placeholder="Search name, email, phone or course..."
+                autocomplete="off">
+
+        </div>
+
+
+        <!-- DATE PERIOD -->
+
+        <div class="filter-item">
+
+            <label for="dateFilter">
+                Date
+            </label>
+
+            <select id="dateFilter">
+
+                <option value="">
+                    All
+                </option>
+
+                <option value="today">
+                    Today
+                </option>
+
+                <option value="week">
+                    This Week
+                </option>
+
+                <option value="month">
+                    This Month
+                </option>
+
+                <option value="year">
+                    This Year
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="filter-item">
+
+            <label for="readFilter">
+                Status
+            </label>
+
+            <select id="readFilter">
+
+                <option value="">
+                    All
+                </option>
+
+                <option value="read">
+                    Read
+                </option>
+
+                <option value="unread">
+                    Unread
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- CLEAR -->
+
+        <div class="filter-item filter-button">
+
+    <div class="filter-label-spacer"
+         aria-hidden="true">
+        &nbsp;
+    </div>
+
+    <button
+        type="button"
+        onclick="clearEnquiryFilters()">
+
+        Clear Filters
+
+    </button>
+
+</div>
+
+    </div>
+
+
+    <!-- ==========================
+         TABLE CARD
+    =========================== -->
+
+    <div class="enquiry-table-card">
+
+        <div class="table-scroll">
+
+            <table
+                class="enquiry-table"
+                id="enquiryTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="col-no">
+                            #
+                        </th>
+
+                        <th class="col-name">
+                            Name
+                        </th>
+
+                        <th class="col-email">
+                            Email
+                        </th>
+
+                        <th class="col-phone">
+                            Phone
+                        </th>
+
+                        <th class="col-course">
+                            Course
+                        </th>
+
+                        <th class="col-date">
+                            Date & Time
+                        </th>
+
+                        <th class="col-status">
+                            Status
+                        </th>
+
+                        <th class="col-action">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="enquiryTableBody">
+
+                    {% for enquiry in enquiries %}
+
+                    <tr
+                        data-name="{{ enquiry.name|default:''|lower }}"
+                        data-email="{{ enquiry.email|default:''|lower }}"
+                        data-phone="{{ enquiry.phone|default:''|lower }}"
+                        data-course="{{ enquiry.course|default:''|lower }}"
+                        data-created="{{ enquiry.created_at|date:'Y-m-d' }}"
+                        data-status="{% if enquiry.is_read %}read{% else %}unread{% endif %}">
+
+
+                        <!-- NUMBER -->
+
+                        <td class="col-no">
+                            {{ forloop.counter }}
+                        </td>
+
+
+                        <!-- NAME -->
+
+                        <td class="name-cell">
+
+                            <div class="student-name">
+                                {{ enquiry.name|default:"-" }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td class="email-cell">
+
+                            {% if enquiry.email %}
+
+                                <a href="mailto:{{ enquiry.email }}">
+                                    {{ enquiry.email }}
+                                </a>
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- PHONE -->
+
+                        <td class="phone-cell">
+
+                            {{ enquiry.phone|default:"-" }}
+
+                        </td>
+
+
+                        <!-- COURSE -->
+
+                        <td class="course-cell">
+
+                            {{ enquiry.course|default:"-" }}
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td class="date-cell">
+
+                            <div>
+                                {{ enquiry.created_at|date:"d M Y" }}
+                            </div>
+
+                            <small>
+                                {{ enquiry.created_at|date:"h:i A" }}
+                            </small>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td class="status-cell">
+
+                            {% if enquiry.is_read %}
+
+                                <span class="status-badge status-read">
+                                    Read
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-unread">
+                                    Unread
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td class="action-cell">
+
+                            <a
+                                href="{% url 'admin_enquiry_detail' enquiry.id %}"
+                                class="view-details-btn">
+
+                                View Details
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="no-enquiries">
+
+                            No enquiries found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- NO FILTER RESULT -->
+
+        <div
+            id="noSearchResults"
+            class="no-filter-results">
+
+            No enquiries match the selected filters.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================
+     PAGE STYLE
+=========================== -->
+
+<style>
+
+    .enquiry-page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 50px;
+        margin-bottom: 20px;
+    }
+
+
+    .enquiry-page-header h2 {
+        margin: 0 0 6px;
+        color: #173d59;
+        font-size: 28px;
+    }
+
+
+    .enquiry-page-header p {
+        margin: 0;
+        color: #777;
+        font-size: 14px;
+    }
+
+
+    .enquiry-export-btn {
+        border: none;
+        background: #173d59;
+        color: #ffffff;
+        padding: 11px 22px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+
+    .enquiry-export-btn:hover {
+        background: #214f70;
+    }
+
+
+    /* ==========================
+       FILTER CARD
+    =========================== */
+
+    .enquiry-filter-card {
+        display: grid;
+
+        grid-template-columns:
+            minmax(300px, 2fr)
+            minmax(160px, 0.9fr)
+            minmax(160px, 0.9fr)
+            auto;
+
+        align-items: end;
+
+        gap: 18px;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e8eb;
+
+        border-radius: 8px;
+
+        padding: 20px;
+
+        margin-bottom: 22px;
+
+        box-shadow:
+            0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+
+    .filter-item {
+        min-width: 0;
+    }
+
+
+    .filter-item label {
+        display: block;
+
+        margin-bottom: 7px;
+
+        color: #555;
+
+        font-size: 13px;
+
+        font-weight: 600;
+    }
+
+
+    .filter-item input,
+    .filter-item select {
+        width: 100%;
+
+        height: 42px;
+
+        box-sizing: border-box;
+
+        border: 1px solid #d7dce1;
+
+        border-radius: 6px;
+
+        padding: 0 12px;
+
+        background: #ffffff;
+
+        color: #333;
+
+        font-size: 14px;
+
+        outline: none;
+    }
+
+
+    .filter-item input:focus,
+    .filter-item select:focus {
+        border-color: #7895aa;
+    }
+
+
+    .filter-button button {
+        height: 42px;
+
+        padding: 0 20px;
+
+        border: 1px solid #d7dce1;
+
+        border-radius: 6px;
+
+        background: #f4f5f6;
+
+        color: #444;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        white-space: nowrap;
+    }
+
+
+    .filter-button button:hover {
+        background: #e9ebed;
+    }
+
+
+    /* ==========================
+       TABLE
+    =========================== */
+
+    .enquiry-table-card {
+        background: #ffffff;
+
+        border: 1px solid #e5e8eb;
+
+        border-radius: 8px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+
+    .enquiry-table {
+        width: 100%;
+
+        min-width: 1050px;
+
+        border-collapse: separate;
+
+        border-spacing: 0;
+
+        table-layout: fixed;
+
+        font-size: 14px;
+    }
+
+
+    .enquiry-table thead th {
+        background: #f5f7f8;
+
+        color: #4d5963;
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+
+        letter-spacing: 0.4px;
+
+        padding: 15px 14px;
+
+        border-bottom: 1px solid #dfe3e6;
+
+        text-align: left;
+
+        white-space: nowrap;
+    }
+
+
+    .enquiry-table tbody td {
+        padding: 17px 14px;
+
+        border-bottom: 1px solid #edf0f2;
+
+        color: #3d444a;
+
+        vertical-align: middle;
+
+        line-height: 1.5;
+    }
+
+
+    .enquiry-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    .enquiry-table tbody tr:hover {
+        background: #fafbfc;
+    }
+
+
+    /* COLUMN WIDTHS */
+
+    .enquiry-table .col-no {
+        width: 45px;
+        text-align: center;
+    }
+
+
+    .enquiry-table .col-name {
+        width: 145px;
+    }
+
+
+    .enquiry-table .col-email {
+        width: 220px;
+    }
+
+
+    .enquiry-table .col-phone {
+        width: 135px;
+    }
+
+
+    .enquiry-table .col-course {
+        width: 220px;
+    }
+
+
+    .enquiry-table .col-date {
+        width: 135px;
+    }
+
+
+    .enquiry-table .col-status {
+        width: 100px;
+        text-align: center;
+    }
+
+
+    .enquiry-table .col-action {
+        width: 145px;
+        text-align: center;
+    }
+
+
+    /* CELLS */
+
+    .student-name {
+        color: #173d59;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+    }
+
+
+    .email-cell {
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+    }
+
+
+    .email-cell a {
+        color: #275d7c;
+
+        text-decoration: none;
+    }
+
+
+    .email-cell a:hover {
+        text-decoration: underline;
+    }
+
+
+    .phone-cell {
+        white-space: nowrap;
+    }
+
+
+    .course-cell {
+        line-height: 1.45;
+
+        word-break: break-word;
+    }
+
+
+    .date-cell {
+        white-space: nowrap;
+    }
+
+
+    .date-cell small {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #888;
+
+        font-size: 12px;
+    }
+
+
+    /* STATUS */
+
+    .status-badge {
+        display: inline-block;
+
+        min-width: 62px;
+
+        padding: 6px 10px;
+
+        border-radius: 20px;
+
+        text-align: center;
+
+        font-size: 11px;
+
+        font-weight: 700;
+    }
+
+
+    .status-read {
+        background: #e8f5e9;
+
+        color: #2e7d32;
+    }
+
+
+    .status-unread {
+        background: #fff3e0;
+
+        color: #e66a00;
+    }
+
+
+    /* VIEW DETAILS */
+
+    .view-details-btn {
+        display: inline-block;
+
+        padding: 8px 15px;
+
+        border-radius: 5px;
+
+        background: #173d59;
+
+        color: #ffffff;
+
+        text-decoration: none;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+    }
+
+
+    .view-details-btn:hover {
+        background: #214f70;
+
+        color: #ffffff;
+    }
+
+
+    /* EMPTY */
+
+    .no-enquiries {
+        padding: 45px !important;
+
+        text-align: center !important;
+
+        color: #888 !important;
+    }
+
+
+    .no-filter-results {
+        display: none;
+
+        padding: 35px;
+
+        text-align: center;
+
+        color: #888;
+
+        font-size: 14px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+        .enquiry-page-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+
+        .enquiry-filter-card {
+            grid-template-columns: 1fr 1fr;
+        }
+
+
+        .search-filter {
+            grid-column: 1 / -1;
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .enquiry-filter-card {
+            grid-template-columns: 1fr;
+        }
+
+
+        .search-filter {
+            grid-column: auto;
+        }
+
+
+        .enquiry-export-btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<!-- ==========================
+     FILTER + EXPORT SCRIPT
+=========================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("enquirySearch");
+
+    const dateFilter =
+        document.getElementById("dateFilter");
+
+    const readFilter =
+        document.getElementById("readFilter");
+
+
+    function getDateOnly(date) {
+
+        return new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate()
+        );
+
+    }
+
+
+    function filterEnquiries() {
+
+        const searchValue =
+            searchInput.value.trim().toLowerCase();
+
+        const selectedPeriod =
+            dateFilter.value;
+
+        const selectedStatus =
+            readFilter.value;
+
+
+        const today =
+            getDateOnly(new Date());
+
+
+        const rows =
+            document.querySelectorAll(
+                "#enquiryTableBody tr[data-name]"
+            );
+
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function (row) {
+
+            const name =
+                row.dataset.name || "";
+
+            const email =
+                row.dataset.email || "";
+
+            const phone =
+                row.dataset.phone || "";
+
+            const course =
+                row.dataset.course || "";
+
+            const createdDate =
+                row.dataset.created || "";
+
+            const status =
+                row.dataset.status || "";
+
+
+            const searchableText =
+                name +
+                " " +
+                email +
+                " " +
+                phone +
+                " " +
+                course;
+
+
+            const matchesSearch =
+                searchableText.includes(
+                    searchValue
+                );
+
+
+            let matchesPeriod = true;
+
+
+            if (selectedPeriod !== "") {
+
+                const parts =
+                    createdDate.split("-");
+
+
+                const enquiryDate =
+                    new Date(
+                        parseInt(parts[0]),
+                        parseInt(parts[1]) - 1,
+                        parseInt(parts[2])
+                    );
+
+
+                if (
+                    selectedPeriod === "today"
+                ) {
+
+                    matchesPeriod =
+                        enquiryDate.getTime() ===
+                        today.getTime();
+
+                }
+
+
+                else if (
+                    selectedPeriod === "week"
+                ) {
+
+                    const weekStart =
+                        new Date(today);
+
+                    const day =
+                        today.getDay();
+
+
+                    const difference =
+                        day === 0
+                            ? 6
+                            : day - 1;
+
+
+                    weekStart.setDate(
+                        today.getDate() -
+                        difference
+                    );
+
+
+                    matchesPeriod =
+                        enquiryDate >=
+                        weekStart &&
+                        enquiryDate <=
+                        today;
+
+                }
+
+
+                else if (
+                    selectedPeriod === "month"
+                ) {
+
+                    matchesPeriod =
+                        enquiryDate.getFullYear() ===
+                            today.getFullYear() &&
+                        enquiryDate.getMonth() ===
+                            today.getMonth();
+
+                }
+
+
+                else if (
+                    selectedPeriod === "year"
+                ) {
+
+                    matchesPeriod =
+                        enquiryDate.getFullYear() ===
+                        today.getFullYear();
+
+                }
+
+            }
+
+
+            const matchesStatus =
+                selectedStatus === "" ||
+                status === selectedStatus;
+
+
+            if (
+                matchesSearch &&
+                matchesPeriod &&
+                matchesStatus
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        const noResults =
+            document.getElementById(
+                "noSearchResults"
+            );
+
+
+        if (visibleCount === 0) {
+
+            noResults.style.display =
+                "block";
+
+        } else {
+
+            noResults.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        filterEnquiries
+    );
+
+
+    dateFilter.addEventListener(
+        "change",
+        filterEnquiries
+    );
+
+
+    readFilter.addEventListener(
+        "change",
+        filterEnquiries
+    );
+
+
+    window.clearEnquiryFilters =
+        function () {
+
+            searchInput.value = "";
+
+            dateFilter.value = "";
+
+            readFilter.value = "";
+
+            filterEnquiries();
+
+        };
+
+
+    /* ==========================
+       EXCEL EXPORT
+    =========================== */
+
+    window.exportEnquiriesToExcel =
+        function () {
+
+            const table =
+                document.getElementById(
+                    "enquiryTable"
+                );
+
+
+            const rows =
+                table.querySelectorAll("tr");
+
+
+            let html =
+                "<table border='1'>";
+
+
+            rows.forEach(function (row) {
+
+                if (
+                    row.style.display === "none"
+                ) {
+                    return;
+                }
+
+
+                html += "<tr>";
+
+
+                const cells =
+                    row.querySelectorAll(
+                        "th, td"
+                    );
+
+
+                cells.forEach(function (
+                    cell,
+                    index
+                ) {
+
+                    if (index === 7) {
+                        return;
+                    }
+
+
+                    html += "<td>";
+
+                    html +=
+                        cell.innerText
+                            .replace(/\n/g, " ")
+                            .trim();
+
+                    html += "</td>";
+
+                });
+
+
+                html += "</tr>";
+
+            });
+
+
+            html += "</table>";
+
+
+            const blob =
+                new Blob(
+                    [
+                        "\ufeff",
+                        html
+                    ],
+                    {
+                        type:
+                            "application/vnd.ms-excel"
+                    }
+                );
+
+
+            const url =
+                URL.createObjectURL(
+                    blob
+                );
+
+
+            const link =
+                document.createElement(
+                    "a"
+                );
+
+
+            link.href = url;
+
+            link.download =
+                "enquiries.xls";
+
+
+            document.body.appendChild(
+                link
+            );
+
+            link.click();
+
+            document.body.removeChild(
+                link
+            );
+
+            URL.revokeObjectURL(
+                url
+            );
+
+        };
+
+});
+
+</script>
+
+{% endblock %}

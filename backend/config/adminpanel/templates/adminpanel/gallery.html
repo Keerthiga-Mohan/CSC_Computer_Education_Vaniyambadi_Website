@@ -1,0 +1,322 @@
+{% extends "adminpanel/base.html" %}
+
+{% block title %}
+Gallery | CSC Admin
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     GALLERY PAGE
+====================================================== -->
+
+<section class="content-area">
+
+    <!-- =================================================
+         SECTION HEADER
+    ================================================== -->
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Gallery Management</h2>
+
+            <p>
+                Add, edit, hide or delete gallery images.
+            </p>
+
+        </div>
+
+        <button class="primary-btn"
+                type="button"
+                onclick="openGalleryModal()">
+
+            <span>+</span>
+            Add Image
+
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         GALLERY STATS
+    ================================================== -->
+
+    <div class="course-stats">
+
+        <!-- TOTAL IMAGES -->
+
+        <div class="stat-card">
+
+            <div class="stat-content">
+
+                <span class="stat-label">
+                    Total Images
+                </span>
+
+                <span class="stat-number"
+                      id="galleryCount">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVE IMAGES -->
+
+        <div class="stat-card">
+
+            <div class="stat-content">
+
+                <span class="stat-label">
+                    Active Images
+                </span>
+
+                <span class="stat-number"
+                      id="activeGalleryCount">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         GALLERY TABLE
+    ================================================== -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <h3>Gallery Images</h3>
+
+                <p>
+                    Manage all gallery images
+                </p>
+
+            </div>
+
+            <button class="refresh-btn"
+                    type="button"
+                    onclick="loadGallery()">
+
+                ↻ Refresh
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="course-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Image</th>
+
+                        <th>Title</th>
+
+                        <th>Description</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="galleryTableBody">
+
+                    <!-- Gallery data will be loaded by JavaScript -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GALLERY MODAL
+========================================================== -->
+
+<div class="modal-overlay"
+     id="galleryModal">
+
+    <div class="modal">
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="galleryModalTitle">
+                    Add Gallery Image
+                </h2>
+
+                <p>
+                    Add or update gallery information
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="close-btn"
+                    onclick="closeGalleryModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form id="galleryForm"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   id="galleryId"
+                   name="galleryId">
+
+
+            <!-- IMAGE -->
+
+            <div class="form-group">
+
+                <label for="galleryImage">
+                    Gallery Image
+                </label>
+
+                <input type="file"
+                       id="galleryImage"
+                       name="image"
+                       accept="image/*">
+
+                <div id="galleryImagePreview"
+                     style="margin-top: 10px;">
+
+                    <img id="galleryPreviewImg"
+                         src=""
+                         alt="Image Preview"
+                         style="display:none;
+                                max-width:180px;
+                                max-height:120px;
+                                border-radius:8px;">
+
+                </div>
+
+            </div>
+
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+                <label for="galleryTitle">
+                    Title
+                </label>
+
+                <input type="text"
+                       id="galleryTitle"
+                       name="title"
+                       placeholder="Enter image title"
+                       required>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="galleryDescription">
+                    Description
+                </label>
+
+                <textarea id="galleryDescription"
+                          name="description"
+                          rows="4"
+                          placeholder="Enter image description"></textarea>
+
+            </div>
+
+
+            <!-- ACTIVE STATUS -->
+
+            <div class="form-group">
+
+                <label class="checkbox-label">
+
+                    <input type="checkbox"
+                           id="galleryIsActive"
+                           name="is_active"
+                           checked>
+
+                    <span>
+                        Active Image
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- FORM MESSAGE -->
+
+            <div id="galleryFormMessage"
+                 class="form-message">
+            </div>
+
+
+            <!-- MODAL ACTIONS -->
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="closeGalleryModal()">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="primary-btn">
+
+                    Save Image
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

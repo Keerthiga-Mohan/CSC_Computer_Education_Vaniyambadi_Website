@@ -1,0 +1,215 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}CSC Admin Panel{% endblock %}
+    </title>
+    <link rel="icon"
+      type="image/x-icon"
+      href="{% static 'images/favicon.ico' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'adminpanel/admin.css' %}">
+          
+</head>
+
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <!-- BRAND -->
+        <div class="brand">
+
+            <div class="brand-logo">
+                <h1>CSC</h1>
+            </div>
+
+            <div class="brand-text">
+                <h4>Computer Education Vaniyambadi</h2>
+               
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'admin_dashboard' %}"
+               class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+
+                <span class="menu-icon">▣</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{% url 'admin_enquiries' %}"
+               class="{% if request.resolver_match.url_name == 'admin_enquiries' or request.resolver_match.url_name == 'admin_enquiry_detail' %}active{% endif %}">
+
+                <span class="menu-icon">✉</span>
+                <span>Enquiries</span>
+
+            </a>
+
+
+            <a href="{% url 'admin_courses' %}"
+               class="{% if request.resolver_match.url_name == 'admin_courses' %}active{% endif %}">
+
+                <span class="menu-icon">▤</span>
+                <span>Courses</span>
+
+            </a>
+
+
+            <a href="{% url 'admin_gallery' %}"
+               class="{% if request.resolver_match.url_name == 'admin_gallery' %}active{% endif %}">
+
+                <span class="menu-icon">▤</span>
+                <span>Gallery</span>
+
+            </a>
+
+
+            <a href="{% url 'admin_institute_details' %}"
+               class="{% if request.resolver_match.url_name == 'admin_institute_details' %}active{% endif %}">
+
+                <span class="menu-icon">▣</span>
+                <span>Institute Details</span>
+
+            </a>
+
+
+            <a href="{% url 'admin_social_links' %}"
+               class="{% if request.resolver_match.url_name == 'admin_social_links' %}active{% endif %}">
+
+                <span class="menu-icon">🔗</span>
+                <span>Social Links</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <a href="/" target="_blank" class="view-website">
+                <span>🌐</span>
+                <span>View Website</span>
+            </a>
+
+
+            <form method="POST"
+                  action="{% url 'admin_logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="logout-btn">
+
+                    <span>↪</span>
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN AREA
+    ====================================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <h1>
+                    {% block page_heading %}
+                    Admin Dashboard
+                    {% endblock %}
+                </h1>
+
+                <p>
+                    {% block page_subtitle %}
+                    Manage CSC Computer Education website
+                    {% endblock %}
+                </p>
+
+            </div>
+
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div class="admin-user-info">
+
+                    <strong>
+                        {{ request.user.username }}
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- GLOBAL JAVASCRIPT -->
+
+{% block extra_js %}
+{% endblock %}
+
+<script src="{% static 'adminpanel/admin.js' %}"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,341 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        CSC Computer Education Vaniyambadi
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================== -->
+
+<header class="site-header">
+
+    <div class="header-container">
+
+        <a href="/" class="logo-area">
+
+            <img
+                src="{% static 'images/csclogo.jpeg' %}"
+                alt="CSC Computer Education Logo"
+            >
+
+            <div class="brand-text">
+
+                <h1 id="instituteName">
+                    CSC Computer Education Vaniyambadi
+                </h1>
+
+                <p id="instituteTagline">
+                    Professional Computer Education & Skill Development
+                </p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     NAVIGATION
+========================== -->
+
+<nav class="main-nav">
+
+    <div class="nav-container">
+
+        <a href="/" class="active">
+            Home
+        </a>
+
+        <a href="/about/">
+            About
+        </a>
+
+        <a href="/courses/">
+            Courses
+        </a>
+
+        <a href="/gallery/">
+            Gallery
+        </a>
+
+        <a href="/contact/">
+            Contact
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     PAGE CONTENT
+========================== -->
+
+<main>
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <h3 id="footerInstituteName">
+                CSC Computer Education Vaniyambadi
+            </h3>
+
+            <p id="footerTagline">
+                Professional Computer Education & Skill Development
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/about/">
+                About
+            </a>
+
+            <a href="/courses/">
+                Courses
+            </a>
+
+            <a href="/gallery/">
+                Gallery
+            </a>
+
+            <a href="/contact/">
+                Contact
+            </a>
+
+            <a
+                id="instituteWebsite"
+                href="#"
+                target="_blank">
+                Visit Website
+            </a>
+
+            <a
+                id="googleBusinessUrl"
+                href="#"
+                target="_blank">
+                Google Business
+            </a>
+
+        </div>
+
+
+        <!-- =========================
+             SOCIAL LINKS
+        ========================== -->
+
+        <div
+            class="footer-social-links"
+            id="footerSocialLinks">
+
+            <!-- Social Media Links will load dynamically here -->
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        <p>
+            &copy; 2026 CSC Computer Education Vaniyambadi.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     INSTITUTE DETAILS API
+========================== -->
+
+<script>
+
+    fetch("/api/institute-details/")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (data.length > 0) {
+
+                const institute = data[0];
+
+
+                /* Institute Name */
+
+                const instituteName =
+                    document.getElementById("instituteName");
+
+                if (instituteName) {
+
+                    instituteName.textContent =
+                        institute.institute_name || "";
+
+                }
+
+
+                /* Tagline */
+
+                const instituteTagline =
+                    document.getElementById("instituteTagline");
+
+                if (instituteTagline) {
+
+                    instituteTagline.textContent =
+                        institute.tagline || "";
+
+                }
+
+
+                /* Footer Institute Name */
+
+                const footerInstituteName =
+                    document.getElementById(
+                        "footerInstituteName"
+                    );
+
+                if (footerInstituteName) {
+
+                    footerInstituteName.textContent =
+                        institute.institute_name || "";
+
+                }
+
+
+                /* Footer Tagline */
+
+                const footerTagline =
+                    document.getElementById(
+                        "footerTagline"
+                    );
+
+                if (footerTagline) {
+
+                    footerTagline.textContent =
+                        institute.tagline || "";
+
+                }
+
+
+                /* Website */
+
+                const websiteLink =
+                    document.getElementById(
+                        "instituteWebsite"
+                    );
+
+                if (websiteLink) {
+
+                    if (institute.website) {
+
+                        websiteLink.href =
+                            institute.website;
+
+                    } else {
+
+                        websiteLink.style.display =
+                            "none";
+
+                    }
+
+                }
+
+
+                /* Google Business */
+
+                const googleBusinessLink =
+                    document.getElementById(
+                        "googleBusinessUrl"
+                    );
+
+                if (googleBusinessLink) {
+
+                    if (
+                        institute.google_business_url
+                    ) {
+
+                        googleBusinessLink.href =
+                            institute.google_business_url;
+
+                    } else {
+
+                        googleBusinessLink.style.display =
+                            "none";
+
+                    }
+
+                }
+
+            }
+
+        })
+
+        .catch(error => {
+
+            console.error(
+                "Failed to load institute details:",
+                error
+            );
+
+        });
+
+</script>
+
+
+<!-- =========================
+     SOCIAL LINKS
+========================== -->
+
+<script src="{% static 'js/social-links.js' %}"></script>
+
+
+</body>
+
+</html>

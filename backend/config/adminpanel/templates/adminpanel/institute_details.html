@@ -1,0 +1,196 @@
+{% extends "adminpanel/base.html" %}
+
+{% load static %}
+
+{% block title %}Institute Details{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Institute Details</h2>
+        <p>Manage institute information</p>
+    </div>
+</div>
+
+<div class="form-card">
+
+    <form id="instituteDetailsForm">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            id="instituteDetailsId"
+        >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="instituteName">
+                    Institute Name
+                </label>
+
+                <input
+                    type="text"
+                    id="instituteName"
+                    name="institute_name"
+                    placeholder="Enter institute name"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="instituteTagline">
+                    Tagline
+                </label>
+
+                <input
+                    type="text"
+                    id="instituteTagline"
+                    name="tagline"
+                    placeholder="Enter tagline"
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="institutePhone">
+                    Phone
+                </label>
+
+                <input
+    type="text"
+    id="institutePhone"
+    name="phone"
+    autocomplete="tel"
+    placeholder="Enter phone number"
+>
+            </div>
+
+
+            <div class="form-group">
+                <label for="instituteEmail">
+                    Email
+                </label>
+
+                <input
+    type="email"
+    id="instituteEmail"
+    name="email"
+    autocomplete="email"
+    placeholder="Enter email address"
+>
+            </div>
+
+
+            <div class="form-group full-width">
+                <label for="instituteAddress">
+                    Address
+                </label>
+
+               <textarea
+    id="instituteAddress"
+    name="address"
+    autocomplete="street-address"
+    rows="3"
+    placeholder="Enter institute address"
+></textarea></textarea>
+            </div>
+
+
+            <div class="form-group full-width">
+                <label for="instituteDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="instituteDescription"
+                    name="description"
+                    rows="5"
+                    placeholder="Enter institute description"
+                ></textarea>
+            </div>
+
+
+            <div class="form-group">
+               <label for="establishedYear">
+    Established Year
+</label>
+
+                <input
+    type="number"
+    id="establishedYear"
+    name="established_year"
+    placeholder="Enter established year"
+>
+            </div>
+
+
+            <div class="form-group">
+                <label for="instituteWebsite">
+                    Website
+                </label>
+
+                <input
+                    type="url"
+                    id="instituteWebsite"
+                    name="website"
+                    placeholder="https://example.com"
+                >
+            </div>
+
+
+            <div class="form-group full-width">
+                <label for="googleBusinessUrl">
+    Google Business URL
+</label>
+
+                <input
+    type="url"
+    id="googleBusinessUrl"
+    name="google_business_url"
+    placeholder="Enter Google Business URL"
+>
+            </div>
+
+        </div>
+
+     <div class="form-group full-width">
+
+    <p>Active Status</p>
+
+    <label for="instituteIsActive">
+        <input
+            type="checkbox"
+            id="instituteIsActive"
+            name="is_active"
+            checked
+        >
+        Institute is Active
+    </label>
+
+</div>
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save Institute Details
+            </button>
+
+        </div>
+
+
+        <div
+            id="instituteDetailsMessage"
+            class="form-message"
+        ></div>
+
+    </form>
+
+</div>
+
+{% endblock %}

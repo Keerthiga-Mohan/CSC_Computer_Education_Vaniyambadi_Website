@@ -1,0 +1,223 @@
+{% extends "adminpanel/base.html" %}
+
+{% load static %}
+
+
+{% block title %}
+Admin Dashboard | CSC Computer Education
+{% endblock %}
+
+
+{% block page_heading %}
+Admin Dashboard
+{% endblock %}
+
+
+{% block page_subtitle %}
+Manage CSC Computer Education website
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =====================================================
+     WELCOME HERO
+====================================================== -->
+
+<section class="dashboard-welcome">
+
+    <div class="welcome-content">
+
+        <h2>
+            Welcome back, Admin
+        </h2>
+
+        <p>
+            Here's what's happening with CSC Computer Education today.
+        </p>
+
+    </div>
+
+    <div class="welcome-icon">
+        ★
+    </div>
+
+</section>
+<!-- =====================================================
+     DASHBOARD STAT CARDS
+====================================================== -->
+
+<div class="stats-grid">
+
+    <!-- Total Enquiries -->
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-users"></i>
+        </div>
+
+        <div class="stat-content">
+            <h3>{{ total_enquiries }}</h3>
+            <p>Total Enquiries</p>
+        </div>
+    </div>
+
+
+    <!-- Total Courses -->
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-book"></i>
+        </div>
+
+        <div class="stat-content">
+            <h3>{{ total_courses }}</h3>
+            <p>Total Courses</p>
+        </div>
+    </div>
+
+
+    <!-- Gallery Photos -->
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-images"></i>
+        </div>
+
+        <div class="stat-content">
+            <h3>{{ total_gallery }}</h3>
+            <p>Gallery Photos</p>
+        </div>
+    </div>
+
+
+    <!-- Institute Status -->
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-building"></i>
+        </div>
+
+        <div class="stat-content">
+            <h3>{{ institute_status }}</h3>
+            <p>Institute Status</p>
+        </div>
+    </div>
+
+</div>
+<!-- =====================================================
+     DASHBOARD ANALYTICS
+====================================================== -->
+
+<section class="dashboard-analytics">
+
+
+    <!-- =================================================
+         ENQUIRY ANALYTICS
+    ================================================== -->
+
+    <div class="analytics-card enquiry-chart-card">
+
+        <div class="analytics-header">
+
+            <div>
+
+                <h2>
+                    Enquiry Analytics
+                </h2>
+
+                <p>
+                    Enquiry trend over time
+                </p>
+
+            </div>
+
+
+           <div class="chart-filter">
+
+    <button type="button" data-filter="today">
+        Today
+    </button>
+
+    <button type="button" data-filter="7days" class="active">
+        7 Days
+    </button>
+
+    <button type="button" data-filter="30days">
+        30 Days
+    </button>
+
+    <button type="button" data-filter="year">
+        This Year
+    </button>
+
+</div>
+
+        </div>
+
+
+        <div class="chart-container">
+
+          <canvas
+    id="enquiryTrendChart"
+    data-api-url="{% url 'enquiry_analytics_api' %}">
+</canvas>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         COURSE-WISE ENQUIRIES
+    ================================================== -->
+
+    <div class="analytics-card course-chart-card">
+
+        <div class="analytics-header">
+
+            <div>
+
+                <h2>
+                    Course-wise Enquiries
+                </h2>
+
+                <p>
+                    Enquiries received for each course
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="course-chart-wrapper">
+
+            <div class="donut-chart-container">
+
+                <canvas id="courseEnquiryChart"></canvas>
+
+            </div>
+
+
+            <div id="courseEnquiryLegend"
+                 class="course-chart-legend">
+
+                <!-- Course legend will be loaded dynamically -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+{{ enquiry_chart_data|json_script:"enquiry-chart-data" }}
+{{ course_enquiry_data|json_script:"course-enquiry-data" }}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
