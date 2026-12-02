@@ -99,7 +99,7 @@ CSC_Computer_Education_Vaniyambadi_Website/
 
 ## Project Status
 
-Development completed. Final testing and GitHub portfolio preparation are in progress.
+Development completed. GitHub repository setup, documentation, and automated Django CI validation are configured successfully.
 
 ## Author
 
@@ -161,6 +161,32 @@ python manage.py runserver
 
 http://127.0.0.1:8000/
 
+## REST API
+
+The project includes RESTful APIs developed using Django REST Framework to provide dynamic website content and backend data management.
+
+### API Endpoints
+
+- Courses API – `/api/courses/`
+- Gallery API – `/api/gallery/`
+- Institute Details API – `/api/institute-details/`
+- Enquiries API – `/api/enquiries/`
+- Social Links API – `/api/social-links/`
+
+These APIs are integrated with the Django backend and support dynamic content management.
+
+## GitHub Actions – CI
+
+GitHub Actions is configured to automatically run Django validation checks whenever changes are pushed to the `master` branch or a pull request is created.
+
+The CI workflow includes:
+
+- Python 3.14 environment setup
+- Dependency installation from `requirements.txt`
+- MySQL 8.4 service for database testing
+- Django system check using `python manage.py check`
+
+This helps verify that the Django project and its dependencies are working correctly in a clean CI environment.
 
 ## Database Configuration
 
