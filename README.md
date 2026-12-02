@@ -101,6 +101,18 @@ CSC_Computer_Education_Vaniyambadi_Website/
 
 Development completed. GitHub repository setup, documentation, and automated Django CI validation are configured successfully.
 
+## Screenshots
+
+### Public Website – Home Page
+![CSC Public Website Home Page](screenshots/home-page.png)
+
+### Admin Dashboard
+![CSC Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Admin Courses Management
+![CSC Admin Courses Management](screenshots/admin-courses.png)
+
+
 ## Author
 
 **Keerthiga M.**
