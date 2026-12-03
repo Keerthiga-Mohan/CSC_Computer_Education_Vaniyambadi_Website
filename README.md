@@ -110,7 +110,7 @@ Development completed. GitHub repository setup, documentation, and automated Dja
 ![CSC Admin Dashboard](screenshots/admin-dashboard.png)
 
 ### Admin Courses Management
-![CSC Admin Courses Management](screenshots/admin-courses.png)
+![CSC Admin Courses Management](screenshots/admin-courses-management.png)
 
 
 ## Author
