@@ -18,9 +18,11 @@ from django.contrib import admin
 from django.urls import include, path
 from website.views import (home_page,about_page,courses_page,gallery_page,contact_page,enquiry_page)
 from django.conf import settings
+from django.views.generic import RedirectView
 from django.conf.urls.static import static
 
 urlpatterns = [
+    path('favicon.ico',RedirectView.as_view(url='/static/images/favicon.ico', permanent=True),),
     path('admin/', admin.site.urls),
     path('admin-panel/', include('adminpanel.urls')),
     path('api/',include('adminpanel.api_urls')),

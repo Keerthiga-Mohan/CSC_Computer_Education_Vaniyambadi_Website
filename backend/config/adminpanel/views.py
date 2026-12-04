@@ -5,7 +5,7 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Course
@@ -515,7 +515,11 @@ def admin_enquiries(request):
             "enquiry_years": enquiry_years,
         }
     )
+@login_required(login_url='admin_login')
 def admin_enquiry_detail(request, enquiry_id):
+    if not request.user.is_staff:
+        logout(request)
+        return redirect('admin_login')
 
     enquiry = get_object_or_404(
         Enquiry,
@@ -533,7 +537,11 @@ def admin_enquiry_detail(request, enquiry_id):
             "enquiry": enquiry
         }
     )
+@login_required(login_url='admin_login')
 def export_enquiries_excel(request):
+    if not request.user.is_staff:
+        logout(request)
+        return redirect('admin_login')
 
     filter_type = request.GET.get("filter", "all")
     search = request.GET.get("search", "").strip()
@@ -806,10 +814,15 @@ def gallery_api(request):
         )
         
 @api_view(['GET', 'POST', 'PUT'])
-@permission_classes([IsAuthenticated])
+@permission_classes([AllowAny])
 def social_links_api(request):
 
     social_links = SocialLinks.objects.first()
+    if request.method in ['POST', 'PUT'] and not request.user.is_staff:
+        return Response(
+            {"message": "Admin access required."},
+            status=status.HTTP_403_FORBIDDEN
+        )
 
     if request.method == 'GET':
 

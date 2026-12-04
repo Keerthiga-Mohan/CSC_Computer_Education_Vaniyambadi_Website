@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 
 
@@ -22,6 +23,7 @@ def contact_page(request):
     return render(request, "website/contact.html")
 
 
+@ensure_csrf_cookie
 def enquiry_page(request):
     return render(request, "website/enquiry.html")
 # Create your views here.

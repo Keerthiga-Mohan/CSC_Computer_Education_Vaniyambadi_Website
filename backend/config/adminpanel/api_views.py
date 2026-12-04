@@ -1,26 +1,67 @@
 
 from rest_framework import viewsets, generics
-from rest_framework.permissions import IsAdminUser
+from rest_framework.permissions import IsAdminUser, AllowAny
 from .models import Course, Gallery, InstituteDetails, Enquiry
 from .serializers import (CourseSerializer,GallerySerializer,InstituteDetailsSerializer,EnquirySerializer)
 
 
 
 
+
 class CourseViewSet(viewsets.ModelViewSet):
-    queryset = Course.objects.all()
     serializer_class = CourseSerializer
-    permission_classes = [IsAdminUser]
+
+    def get_queryset(self):
+        queryset = Course.objects.all()
+
+        if self.request.user.is_staff:
+            return queryset
+
+        return queryset.filter(is_active=True)
+
+    def get_permissions(self):
+        if self.action in ["list", "retrieve"]:
+            return [AllowAny()]
+
+        return [IsAdminUser()]
+
+
 
 
 class GalleryListCreateAPIView(generics.ListCreateAPIView):
-    queryset = Gallery.objects.all().order_by("-created_at")
     serializer_class = GallerySerializer
+
+    def get_queryset(self):
+
+        queryset = Gallery.objects.all().order_by("-created_at")
+
+        if self.request.user.is_staff:
+            return queryset
+
+        return queryset.filter(is_active=True)
+
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        return [IsAdminUser()]
 
 
 class GalleryDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Gallery.objects.all()
     serializer_class = GallerySerializer
+
+    def get_queryset(self):
+        queryset = Gallery.objects.all()
+
+        if self.request.user.is_staff:
+            return queryset
+
+        return queryset.filter(is_active=True)
+
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        return [IsAdminUser()]
+
 
 
 class InstituteDetailsAPIView(generics.ListCreateAPIView):
@@ -38,3 +79,9 @@ class InstituteDetailsDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
 class EnquiryViewSet(viewsets.ModelViewSet):
     queryset = Enquiry.objects.all().order_by("-created_at")
     serializer_class = EnquirySerializer
+
+    def get_permissions(self):
+        if self.request.method == "POST":
+            return [AllowAny()]
+
+        return [IsAdminUser()]
