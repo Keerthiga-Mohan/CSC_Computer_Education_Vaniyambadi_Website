@@ -29,6 +29,8 @@ This project provides an online platform to display institute information, cours
 - Institute Details Management
 - Social Links Management
 
+**Admin Dashboard URL:** `/admin-panel/`
+
 ## Technologies Used
 
 - Python
@@ -39,6 +41,9 @@ This project provides an online platform to display institute information, cours
 - CSS3
 - JavaScript
 - Chart.js
+- Pillow
+- openpyxl
+- python-dotenv
 - Git and GitHub
 
 ## Project Structure
@@ -67,7 +72,10 @@ CSC_Computer_Education_Vaniyambadi_Website/
 │       │   ├── views.py
 │       │   ├── api_views.py
 │       │   ├── urls.py
-│       │   └── api_urls.py
+│       │   ├── api_urls.py
+│       │   ├── admin.py
+│       │   ├── apps.py
+│       │   └── tests.py
 │       │
 │       ├── config/
 │       │   ├── settings.py
@@ -78,6 +86,7 @@ CSC_Computer_Education_Vaniyambadi_Website/
 │       ├── website/
 │       │   ├── migrations/
 │       │   ├── templates/website/
+│       │   │   ├── base.html
 │       │   │   ├── home.html
 │       │   │   ├── about.html
 │       │   │   ├── courses.html
@@ -163,13 +172,19 @@ Create a `.env` file inside `backend/config/` and configure the required databas
 python manage.py migrate
 ```
 
-### 8. Run Development Server
+### 8. Create Django Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+### 9. Run Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-### 9. Open the Website
+### 10. Open the Website
 
 http://127.0.0.1:8000/
 
