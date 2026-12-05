@@ -2265,3 +2265,119 @@ main {
     }
 
 }
+/* ==========================================
+   CSC HOME HERO - NEW BACKGROUND DESIGN
+========================================== */
+
+.hero-section {
+    max-width: 1180px;
+    min-height: 440px;
+    margin: 38px auto 30px;
+    padding: 60px 50px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: left;
+
+    background-image: url("../images/hero-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(28, 43, 74, 0.07);
+}
+
+.hero-section .hero-content {
+    width: 100%;
+    max-width: 570px;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    text-align: left;
+}
+
+.hero-section .hero-content h2 {
+    text-align: left;
+}
+
+.hero-section .hero-description {
+    max-width: 540px;
+    margin: 0;
+    text-align: left;
+}
+
+.hero-section .hero-actions {
+    justify-content: flex-start;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .hero-section {
+        min-height: 400px;
+        margin: 28px 20px 25px;
+        padding: 45px 30px;
+        background-position: center;
+    }
+
+    .hero-section .hero-content {
+        max-width: 60%;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero-section {
+        min-height: auto;
+        margin: 22px 15px;
+        padding: 38px 20px 90px;
+
+        background-image:
+            linear-gradient(
+                rgba(255, 255, 255, 0.65),
+                rgba(255, 255, 255, 0.65)
+            ),
+            url("../images/hero-background.png");
+
+        background-size: cover;
+        background-position: 65% center;
+
+        border-radius: 10px;
+    }
+
+    .hero-section .hero-content {
+        max-width: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero-section .hero-content h2 {
+        font-size: 30px;
+        text-align: left;
+    }
+
+    .hero-section .hero-description {
+        text-align: left;
+    }
+
+    .hero-section .hero-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+}
