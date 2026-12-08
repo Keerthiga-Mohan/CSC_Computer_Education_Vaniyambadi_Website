@@ -1,4 +1,4 @@
-// =====================================================
+﻿// =====================================================
 // CSC COMPUTER EDUCATION - ADMIN DASHBOARD JAVASCRIPT
 // =====================================================
 
@@ -79,7 +79,7 @@ if (socialLinksForm) {
             saveGallery();
         });
     }
-    
+
     // ---------------------------------------------
 // INSTITUTE DETAILS FORM
 // ---------------------------------------------
@@ -93,7 +93,7 @@ if (instituteDetailsForm) {
 
         e.preventDefault();
         saveInstituteDetails();
-             
+
     });
 
 }
@@ -215,9 +215,9 @@ async function saveInstituteDetails() {
      if (instituteId) {
 
     response = await fetch(
-        INSTITUTE_API_URL,
-        {
-            method: "PUT",
+    `${INSTITUTE_API_URL}${instituteId}/`,
+    {
+        method: "PUT",
 
                     headers: {
 
@@ -1230,42 +1230,26 @@ async function loadGallery() {
 // RENDER GALLERY
 // -----------------------------------------------------
 
+
 function renderGallery(items) {
 
-    const tableBody =
-        document.getElementById(
-            "galleryTableBody"
-        );
-
+    const tableBody = document.getElementById("galleryTableBody");
 
     if (!tableBody) {
         return;
     }
 
-
     galleryCache = {};
 
+    const galleryCount = document.getElementById("galleryCount");
 
-    const galleryCount =
-        document.getElementById(
-            "galleryCount"
-        );
-
-
-    const activeGalleryCount =
-        document.getElementById(
-            "activeGalleryCount"
-        );
-
+    const activeGalleryCount = document.getElementById("activeGalleryCount");
 
     if (galleryCount) {
-        galleryCount.textContent =
-            items.length;
+        galleryCount.textContent = items.length;
     }
 
-
     let activeCount = 0;
-
 
     if (!items || items.length === 0) {
 
@@ -1277,109 +1261,62 @@ function renderGallery(items) {
             </tr>
         `;
 
-
         if (activeGalleryCount) {
-            activeGalleryCount.textContent =
-                "0";
+            activeGalleryCount.textContent = "0";
         }
-
 
         return;
     }
 
-
     tableBody.innerHTML = "";
-
 
     items.forEach(function (item) {
 
-        // Save gallery item in cache
         galleryCache[item.id] = item;
-
 
         if (item.is_active) {
             activeCount++;
         }
 
-
-        const row =
-            document.createElement("tr");
-
+        const row = document.createElement("tr");
 
         row.innerHTML = `
 
-            <td>
-
-                ${
-                    item.image
-
-                    ? `
-                        <img
-                            src="${item.image}"
-                            alt="${escapeHTML(item.title || "Gallery")}"
-                            style="
-                                width:80px;
-                                height:60px;
-                                object-fit:cover;
-                                border-radius:6px;
-                            ">
-                    `
-
-                    : `
-                        <span>
-                            No Image
-                        </span>
-                    `
-                }
-
-            </td>
-
+            <td class="gallery-image-cell"></td>
 
             <td>
                 ${escapeHTML(item.title || "")}
             </td>
 
-
             <td>
                 ${escapeHTML(item.description || "")}
             </td>
 
-
             <td>
-
                 ${
                     item.is_active
-
                     ? `
                         <span class="status-active">
                             Active
                         </span>
                     `
-
                     : `
                         <span class="status-hidden">
                             Hidden
                         </span>
                     `
                 }
-
             </td>
-
 
             <td class="action-buttons">
 
-                <!-- EDIT -->
                 <button
                     type="button"
                     class="edit-btn"
                     onclick="editGalleryById(${item.id})">
-
                     Edit
-
                 </button>
 
-
-                <!-- HIDE / SHOW -->
                 <button
                     type="button"
                     class="toggle-btn"
@@ -1387,36 +1324,72 @@ function renderGallery(items) {
                         ${item.id},
                         ${item.is_active}
                     )">
-
                     ${item.is_active ? "Hide" : "Show"}
-
                 </button>
 
-
-                <!-- DELETE -->
                 <button
                     type="button"
                     class="delete-btn"
                     onclick="deleteGallery(${item.id})">
-
                     Delete
-
                 </button>
 
             </td>
-
         `;
 
+        // Safely render gallery image
+        const imageCell = row.querySelector(".gallery-image-cell");
+
+        if (item.image && imageCell) {
+
+            try {
+
+                const imageURL = new URL(
+                    item.image,
+                    window.location.origin
+                );
+
+                if (
+                    imageURL.protocol === "http:" ||
+                    imageURL.protocol === "https:"
+                ) {
+
+                    const img = document.createElement("img");
+
+                    img.src = imageURL.href;
+                    img.alt = item.title || "Gallery";
+
+                    img.style.width = "80px";
+                    img.style.height = "60px";
+                    img.style.objectFit = "cover";
+                    img.style.borderRadius = "6px";
+
+                    imageCell.appendChild(img);
+
+                } else {
+
+                    imageCell.textContent = "No Image";
+
+                }
+
+            } catch (error) {
+
+                imageCell.textContent = "No Image";
+
+            }
+
+        } else if (imageCell) {
+
+            imageCell.textContent = "No Image";
+
+        }
 
         tableBody.appendChild(row);
 
     });
 
-
     if (activeGalleryCount) {
-
-        activeGalleryCount.textContent =
-            activeCount;
+        activeGalleryCount.textContent = activeCount;
     }
 }
 
@@ -1747,20 +1720,60 @@ async function saveGallery() {
         }
 
 
-        if (!response.ok) {
+if (!response.ok) {
 
-            const errorData =
-                await response.json();
+    let errorData = {};
 
-            console.error(
-                "Gallery save error:",
-                errorData
-            );
+    try {
+        const responseText = await response.text();
+        errorData = JSON.parse(responseText);
+    } catch (parseError) {
+        console.error("Unable to parse gallery error response.");
+    }
 
-            throw new Error(
-                "Failed to save gallery"
-            );
-        }
+    console.error(
+        "Gallery save error:",
+        errorData
+    );
+
+    let errorMessage =
+        "Failed to save gallery image. Please try again.";
+
+    if (response.status === 413) {
+
+        errorMessage =
+            "Image size exceeds the server upload limit.";
+
+    } else if (errorData.image) {
+
+        const imageError = Array.isArray(errorData.image)
+            ? errorData.image[0]
+            : errorData.image;
+
+        errorMessage =
+            typeof imageError === "string"
+                ? imageError
+                : "Please upload a valid image.";
+
+    } else if (errorData.title) {
+
+        errorMessage = Array.isArray(errorData.title)
+            ? errorData.title[0]
+            : errorData.title;
+
+    } else if (errorData.detail) {
+
+        errorMessage = errorData.detail;
+    }
+
+    showGalleryMessage(
+        errorMessage,
+        "error"
+    );
+
+    return;
+}
+
 
 
         if (message) {
@@ -2396,9 +2409,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     if (enquiryChartDataElement && enquiryCanvas && typeof Chart !== "undefined") {
+let initialData = [];
 
-        const initialData =
-            JSON.parse(enquiryChartDataElement.textContent);
+try {
+
+    const parsedData =
+        JSON.parse(enquiryChartDataElement.textContent);
+
+    if (
+        !Array.isArray(parsedData) ||
+        !parsedData.every(item =>
+            item &&
+            typeof item.label === "string" &&
+            Number.isFinite(Number(item.count))
+        )
+    ) {
+        throw new Error("Invalid enquiry chart data.");
+    }
+
+    initialData = parsedData;
+
+} catch (error) {
+
+    console.error(
+        "Enquiry chart initial data error:",
+        error
+    );
+
+}
 
         enquiryChart = new Chart(enquiryCanvas, {
 
@@ -2608,8 +2646,33 @@ document.addEventListener("DOMContentLoaded", function () {
         typeof Chart !== "undefined"
     ) {
 
-        const courseData =
-            JSON.parse(courseChartDataElement.textContent);
+let courseData = [];
+
+try {
+    const parsedData =
+        JSON.parse(courseChartDataElement.textContent);
+
+    if (
+        !Array.isArray(parsedData) ||
+        !parsedData.every(item =>
+            item &&
+            typeof item.name === "string" &&
+            item.name.trim().length > 0 &&
+            Number.isFinite(Number(item.count)) &&
+            Number(item.count) >= 0
+        )
+    ) {
+        throw new Error("Invalid course chart data.");
+    }
+
+    courseData = parsedData;
+
+} catch (error) {
+    console.error(
+        "Course-wise chart initial data error:",
+        error
+    );
+}
 
         const courseLabels =
             courseData.map(item => item.name);

@@ -3,7 +3,7 @@ from rest_framework import viewsets, generics
 from rest_framework.permissions import IsAdminUser, AllowAny
 from .models import Course, Gallery, InstituteDetails, Enquiry
 from .serializers import (CourseSerializer,GallerySerializer,InstituteDetailsSerializer,EnquirySerializer)
-
+from rest_framework.throttling import AnonRateThrottle
 
 
 
@@ -72,13 +72,35 @@ class InstituteDetailsAPIView(generics.ListCreateAPIView):
             is_active=True
         ).order_by('-id')[:1]
 
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        return [IsAdminUser()]
+
+
 class InstituteDetailsDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = InstituteDetails.objects.all()
     serializer_class = InstituteDetailsSerializer
 
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        return [IsAdminUser()]
+
+class EnquiryAnonRateThrottle(AnonRateThrottle):
+    scope = "enquiry"
+
+    def get_rate(self):
+        return "5/hour"
+
 class EnquiryViewSet(viewsets.ModelViewSet):
     queryset = Enquiry.objects.all().order_by("-created_at")
     serializer_class = EnquirySerializer
+    def get_throttles(self):
+        if self.request.method == "POST" and not self.request.user.is_authenticated:
+            return [EnquiryAnonRateThrottle()]
+
+        return []
 
     def get_permissions(self):
         if self.request.method == "POST":

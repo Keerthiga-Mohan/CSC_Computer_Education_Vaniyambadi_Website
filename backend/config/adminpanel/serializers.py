@@ -5,6 +5,7 @@ from .models import Gallery
 from .models import InstituteDetails
 from .models import Enquiry
 from .models import SocialLinks
+from PIL import Image, UnidentifiedImageError
 
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -29,6 +30,37 @@ class CourseSerializer(serializers.ModelSerializer):
 
 
 class GallerySerializer(serializers.ModelSerializer):
+
+    MAX_IMAGE_SIZE = 5 * 1024 * 1024
+
+    def validate_image(self, image):
+
+        # File size validation
+        if image.size > self.MAX_IMAGE_SIZE:
+            raise serializers.ValidationError(
+                "Image size must not exceed 5 MB."
+            )
+
+        # Actual image validation
+        try:
+            with Image.open(image) as img:
+
+                if img.format not in ["JPEG", "PNG", "WEBP"]:
+                    raise serializers.ValidationError(
+                        "Only JPEG, PNG and WebP images are allowed."
+                    )
+
+                img.verify()
+
+        except (UnidentifiedImageError, OSError, ValueError):
+            raise serializers.ValidationError(
+                "Invalid or corrupted image file."
+            )
+
+        finally:
+            image.seek(0)
+
+        return image
 
     class Meta:
         model = Gallery
