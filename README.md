@@ -1,35 +1,46 @@
-# CSC Computer Education Vaniyambadi – Dynamic Website
+# CSC Computer Education Vaniyambadi – Dynamic Website & Admin Dashboard
+
+A dynamic website and custom admin dashboard developed for CSC Computer Education, Vaniyambadi, using Python, Django, Django REST Framework, MySQL, and JavaScript.
 
 ## Project Overview
 
-A dynamic website and custom admin dashboard developed for CSC Computer Education, Vaniyambadi.
+This project provides a responsive public-facing website and a custom administration dashboard for managing institute information, courses, gallery images, enquiries, and social media links.
 
-This project provides an online platform to display institute information, courses, gallery images, and contact details. It also includes an admin dashboard to manage website content dynamically.
+The website allows visitors to explore the institute, view available courses, browse the gallery, and submit enquiries online.
+
+Administrators can manage website content and monitor enquiries through a dedicated dashboard.
 
 ## Features
 
 ### Public Website
-- Home Page
-- About Us
-- Courses
-- Gallery
-- Contact Us
-- Online Enquiry Form
-- Dynamic Institute Details
-- Dynamic Social Media Links
+- Home page with institute introduction.
+- About page.
+- Dynamic courses listing.
+- Dynamic gallery.
+- Contact information.
+- Online enquiry submission form.
+- Responsive design.
 
-### Admin Dashboard
-- Secure Admin Login and Logout
-- Dashboard Statistics
-- Course Management (CRUD)
-- Gallery Management (CRUD)
-- Enquiry Management
-- Enquiry Details and Excel Export
-- Enquiry Analytics
-- Institute Details Management
-- Social Links Management
+### Custom Admin Dashboard
+- Secure admin login.
+- Dashboard overview and statistics.
+- Course management (Create, Read, Update, Delete).
+- Gallery management.
+- Enquiry management.
+- Enquiry search and date filters.
+- Enquiry status management.
+- Excel export.
+- Enquiry charts and statistics.
+- Institute details management.
+- Social media links management.
 
-**Admin Dashboard URL:** `/admin-panel/`
+### Security
+- Role-based administrative access.
+- Django authentication and permission checks.
+- CSRF protection for enquiry submissions.
+- Anonymous enquiry rate limiting.
+- Environment-based configuration.
+- JavaScript output escaping for safer rendering.
 
 ## Technologies Used
 
@@ -37,21 +48,34 @@ This project provides an online platform to display institute information, cours
 - Django
 - Django REST Framework
 - MySQL
+- PyMySQL
+- JavaScript
 - HTML5
 - CSS3
-- JavaScript
 - Chart.js
 - Pillow
 - openpyxl
 - python-dotenv
 - Git and GitHub
-
+- GitHub Actions
 ## Project Structure
 
+```text
 CSC_Computer_Education_Vaniyambadi_Website/
+│
+├── .github/
+│   └── workflows/
+│       └── main.yml
 │
 ├── backend/
 │   └── config/
+│       ├── config/
+│       │   ├── __init__.py
+│       │   ├── settings.py
+│       │   ├── urls.py
+│       │   ├── asgi.py
+│       │   └── wsgi.py
+│       │
 │       ├── adminpanel/
 │       │   ├── migrations/
 │       │   ├── static/adminpanel/
@@ -59,74 +83,80 @@ CSC_Computer_Education_Vaniyambadi_Website/
 │       │   │   └── admin.js
 │       │   ├── templates/adminpanel/
 │       │   │   ├── base.html
-│       │   │   ├── dashboard.html
 │       │   │   ├── courses.html
-│       │   │   ├── gallery.html
+│       │   │   ├── dashboard.html
 │       │   │   ├── enquiries.html
 │       │   │   ├── enquiry_detail.html
+│       │   │   ├── gallery.html
 │       │   │   ├── institute_details.html
-│       │   │   ├── social_links.html
-│       │   │   └── login.html
+│       │   │   ├── login.html
+│       │   │   └── social_links.html
+│       │   ├── admin.py
+│       │   ├── api_urls.py
+│       │   ├── api_views.py
+│       │   ├── apps.py
 │       │   ├── models.py
 │       │   ├── serializers.py
-│       │   ├── views.py
-│       │   ├── api_views.py
+│       │   ├── tests.py
 │       │   ├── urls.py
-│       │   ├── api_urls.py
-│       │   ├── admin.py
-│       │   ├── apps.py
-│       │   └── tests.py
-│       │
-│       ├── config/
-│       │   ├── settings.py
-│       │   ├── urls.py
-│       │   ├── asgi.py
-│       │   └── wsgi.py
+│       │   └── views.py
 │       │
 │       ├── website/
 │       │   ├── migrations/
 │       │   ├── templates/website/
-│       │   │   ├── base.html
-│       │   │   ├── home.html
 │       │   │   ├── about.html
-│       │   │   ├── courses.html
-│       │   │   ├── gallery.html
+│       │   │   ├── base.html
 │       │   │   ├── contact.html
-│       │   │   └── enquiry.html
+│       │   │   ├── courses.html
+│       │   │   ├── enquiry.html
+│       │   │   ├── gallery.html
+│       │   │   └── home.html
+│       │   ├── admin.py
+│       │   ├── apps.py
 │       │   ├── models.py
+│       │   ├── tests.py
 │       │   └── views.py
 │       │
 │       ├── static/
 │       │   ├── css/style.css
 │       │   ├── images/
+│       │   │   ├── csclogo.jpeg
+│       │   │   ├── csclogo.png
+│       │   │   ├── favicon.ico
+│       │   │   └── hero-background.png
 │       │   └── js/social-links.js
 │       │
 │       └── manage.py
+│
+├── screenshots/
+│   ├── home-page.png
+│   ├── admin-dashboard.png
+│   └── admin-courses-management.png
+│
+├── .env.example
 ├── .gitignore
-├── requirements.txt
-└── README.md
+├── README.md
+└── requirements.txt
 
-## Project Status
+## Project Screenshots
 
-Development completed. GitHub repository setup, documentation, and automated Django CI validation are configured successfully.
+### Home Page
 
-## Screenshots
-
-### Public Website – Home Page
-![CSC Public Website Home Page](screenshots/home-page.png)
+![CSC Computer Education Home Page](screenshots/home-page.png)
 
 ### Admin Dashboard
+
 ![CSC Admin Dashboard](screenshots/admin-dashboard.png)
 
 ### Admin Courses Management
+
 ![CSC Admin Courses Management](screenshots/admin-courses-management.png)
 
+## Project Status
 
-## Author
+**Development Status: Completed**
 
-**Keerthiga M.**
-
-GitHub: https://github.com/Keerthiga-Mohan
+The public website, custom admin dashboard, REST APIs, security improvements, and GitHub Actions CI workflow have been implemented.
 
 ## Installation and Setup
 
@@ -134,123 +164,168 @@ GitHub: https://github.com/Keerthiga-Mohan
 
 ```bash
 git clone https://github.com/Keerthiga-Mohan/CSC_Computer_Education_Vaniyambadi_Website.git
+
+cd CSC_Computer_Education_Vaniyambadi_Website
 ```
 
-### 2. Navigate to the Django Project
+### 2. Create a Virtual Environment
 
 ```bash
-cd CSC_Computer_Education_Vaniyambadi_Website/backend/config
+python -m venv backend/config/venv
 ```
 
-### 3. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### 4. Activate Virtual Environment
-
-Windows PowerShell:
+Activate the virtual environment on Windows:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\backend\config\venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
-python -m pip install -r ..\..\requirements.txt
+pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+### 4. Configure Environment Variables
 
-Create a `.env` file inside `backend/config/` and configure the required database and Django settings.
+Copy the example environment file into the Django configuration directory.
 
-### 7. Apply Database Migrations
-
-```bash
-python manage.py migrate
+```powershell
+Copy-Item .env.example backend\config\.env
 ```
 
-### 8. Create Django Superuser
-
-```bash
-python manage.py createsuperuser
-```
-
-### 9. Run Development Server
-
-```bash
-python manage.py runserver
-```
-
-### 10. Open the Website
-
-http://127.0.0.1:8000/
-
-## REST API
-
-The project includes RESTful APIs developed using Django REST Framework to provide dynamic website content and backend data management.
-
-### API Endpoints
-
-- Courses API – `/api/courses/`
-- Gallery API – `/api/gallery/`
-- Institute Details API – `/api/institute-details/`
-- Enquiries API – `/api/enquiries/`
-- Social Links API – `/api/social-links/`
-
-These APIs are integrated with the Django backend and support dynamic content management.
-
-## GitHub Actions – CI
-
-GitHub Actions is configured to automatically run Django validation checks whenever changes are pushed to the `master` branch or a pull request is created.
-
-The CI workflow includes:
-
-- Python 3.14 environment setup
-- Dependency installation from `requirements.txt`
-- MySQL 8.4 service for database testing
-- Django system check using `python manage.py check`
-
-This helps verify that the Django project and its dependencies are working correctly in a clean CI environment.
-
-## Database Configuration
-
-This project uses MySQL as its database. Sensitive configuration values are managed securely using environment variables through `python-dotenv`.
-
-### Environment Variables Setup
-
-Create a `.env` file inside the `backend/config/` directory.
-
-Add the following configuration:
+Open `backend/config/.env` and update the configuration with your own values.
 
 ```env
 SECRET_KEY=your_django_secret_key
 DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 
-DB_NAME=your_database_name
+DB_NAME=csc_website
 DB_USER=your_mysql_username
 DB_PASSWORD=your_mysql_password
 DB_HOST=localhost
 DB_PORT=3306
 ```
 
-### MySQL Database Setup
+**Important:** Never commit your actual `.env` file or expose database credentials and Django secret keys.
 
-1. Make sure MySQL Server is installed and running.
-2. Create a database in MySQL:
+### 5. Create the MySQL Database
+
+Create a MySQL database named:
 
 ```sql
-CREATE DATABASE your_database_name;
+CREATE DATABASE csc_website;
 ```
 
-3. Replace the placeholder values in the `.env` file with your actual configuration.
-4. Run Django migrations:
+Make sure your MySQL server is running and the database credentials in `.env` are correct.
+
+### 6. Run Database Migrations
+
+Navigate to the Django project directory:
+
+```powershell
+cd backend\config
+```
+
+Run:
 
 ```bash
 python manage.py migrate
 ```
 
-**Security Note:** Never upload your `.env` file or expose your Django secret key and database credentials on GitHub.
+### 7. Create a Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+### 8. Start the Development Server
+
+```bash
+python manage.py runserver
+```
+
+Open the website:
+
+```text
+http://127.0.0.1:8000/
+```
+
+The custom admin dashboard is available at:
+
+```text
+http://127.0.0.1:8000/admin-panel/
+```
+
+## REST API
+
+The project uses Django REST Framework to provide API endpoints.
+
+| Endpoint | Description |
+|---|---|
+| `/api/courses/` | Course management |
+| `/api/gallery/` | Gallery management |
+| `/api/institute-details/` | Institute information |
+| `/api/enquiries/` | Enquiry management |
+| `/api/social-links/` | Social media links |
+
+API access and write permissions are controlled through the configured authentication and permission classes.
+
+## GitHub Actions CI
+
+The project includes a GitHub Actions workflow.
+
+**Workflow:** Django CI
+
+**Configuration:**
+- Triggered on push and pull requests to the `master` branch.
+- Ubuntu latest runner.
+- Python 3.14.
+- MySQL 8.4 service.
+- Installs dependencies from the root `requirements.txt`.
+- Executes Django system checks using:
+
+```bash
+python manage.py check
+```
+
+The workflow verifies Django configuration through automated CI checks.
+
+## Database Configuration
+
+The project uses MySQL as its database.
+
+Database settings are managed through environment variables in:
+
+```text
+backend/config/.env
+```
+
+Database name:
+
+```text
+csc_website
+```
+
+The `.env.example` file provides the configuration template required for local setup.
+
+## Security Note
+
+- Keep `SECRET_KEY` and database credentials private.
+- Do not commit the actual `.env` file.
+- Use `DEBUG=False` in production.
+- Configure HTTPS and secure cookies before production deployment.
+- Review allowed hosts and production security settings before deployment.
+
+## Author
+
+**Keerthiga M.**
+
+Full Stack Developer
+
+GitHub: [Keerthiga-Mohan](https://github.com/Keerthiga-Mohan)
+
+## Repository
+
+[CSC Computer Education Vaniyambadi – GitHub Repository](https://github.com/Keerthiga-Mohan/CSC_Computer_Education_Vaniyambadi_Website)
