@@ -129,7 +129,7 @@ CSC_Computer_Education_Vaniyambadi_Website/
 │       └── manage.py
 │
 ├── screenshots/
-│   ├── home-page.png
+│   ├── home-page-new.png
 │   ├── admin-dashboard.png
 │   └── admin-courses-management.png
 │
@@ -142,7 +142,7 @@ CSC_Computer_Education_Vaniyambadi_Website/
 
 ### Home Page
 
-![CSC Computer Education Home Page](screenshots/home-page.png)
+![CSC Computer Education Home Page](screenshots/home-page-new.png)
 
 ### Admin Dashboard
 
