@@ -138,6 +138,9 @@ CSC_Computer_Education_Vaniyambadi_Website/
 ├── README.md
 └── requirements.txt
 
+```
+
+
 ## Project Screenshots
 
 ### Home Page
